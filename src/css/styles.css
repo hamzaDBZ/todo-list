@@ -1,0 +1,533 @@
+/* Start Variables */
+:root {
+    --main-color: #171717;
+    --secondary-color: #2f2f2f;
+    --focus-color: #ffffff38;
+    --main-duration: .3s;
+    --low: #008000;
+    --medium: #FF5722;
+    --high: #ff0000;
+}
+/* End Variables */
+/* Start Global Rules */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--main-color);
+    margin: 0;
+    min-height: 100vh;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: 80%;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+dialog::backdrop {
+    backdrop-filter: blur(15px);
+}
+
+/* End Global Rules */
+/* Start Components */
+dialog form div input:not(.btn),
+dialog form div textarea {
+    background-color: inherit;
+    color: white;
+    border: 1px solid var(--focus-color);
+    width: 100%;
+    padding: 10px 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    transition: var(--main-duration);
+}
+
+dialog form div input:focus,
+dialog form div textarea:focus {
+    background-color: var(--focus-color);
+    outline: none;
+}
+
+dialog form div input:not(.btn):hover,
+dialog form div textarea:hover {
+    background-color: var(--focus-color);
+}
+
+dialog form div {
+    margin-bottom: 15px;
+}
+
+dialog form div label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+dialog form div.btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+dialog form .btn {
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 16px;
+    border: 1px solid ;
+    border-radius: 4px;
+    padding: 10px 50px;
+    cursor: pointer;
+    transition: var(--main-duration);
+}
+
+dialog form input[type="button"] {
+    border-color: var(--high);
+}
+
+dialog form input[type="submit"] {
+    border-color: var(--low);
+}
+
+dialog form input[type="button"]:hover {
+    background-color: var(--high);
+}
+
+dialog form input[type="submit"]:hover {
+    background-color: var(--low);
+}
+
+.add {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--focus-color);
+    border-radius: 50%;
+    text-align: center;
+    align-content: center;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: var(--main-duration);
+}
+
+.add:hover {
+    background-color: var(--focus-color);
+    border: none;
+}
+/* End Components */
+/* Start Project Dialog */
+.project-dialog form .btn {
+    width: 200px;
+}
+/* End Project Dialog */
+/* Start Task Dialog */
+.task-dialog form div textarea {
+    font-family: Arial, Helvetica, sans-serif;
+    height: 150px;
+    resize: none;
+}
+
+.task-dialog form div.priority-due-date {
+    display: flex;
+    margin: 0;
+}
+
+.task-dialog form div.priority-due-date div {
+    flex-basis: 50%;
+}
+
+.task-dialog form .priority {
+    display: flex;
+    gap: 30px;
+    margin: 0;
+}
+
+.task-dialog form .priority li {
+    border: 1px solid;
+    border-radius: 4px;
+    flex-basis: 25%;
+    text-align: center;
+    padding: 8px;
+    cursor: pointer;
+    transition: var(--main-duration);
+}
+
+.task-dialog form .priority .low {
+    border-color: var(--low);
+}
+
+.task-dialog form .priority .medium {
+    border-color: var(--medium);
+}
+
+.task-dialog form .priority .high {
+    border-color: var(--high);
+}
+
+.task-dialog form .priority .low:hover {
+    background-color: var(--low);
+}
+
+.task-dialog form .priority .medium:hover {
+    background-color: var(--medium);
+}
+
+.task-dialog form .priority .high:hover {
+    background-color: var(--high);
+}
+
+.task-dialog form .priority .low.active {
+    background-color: var(--low);
+}
+
+.task-dialog form .priority .medium.active {
+    background-color: var(--medium);
+}
+
+.task-dialog form .priority .high.active {
+    background-color: var(--high);
+}
+
+.task-dialog form div .date-picker {
+    position: relative;
+}
+
+.task-dialog form div .date-picker::after {
+    content: "\f133";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 13px;
+    top: 0;
+}
+
+.task-dialog form div input[type="date"] {
+    width: 140px;
+    background-color: var(--focus-color);
+}
+
+.task-dialog form div input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    z-index: 1;
+}
+
+.task-dialog form div textarea.note {
+    height: 100px;
+}
+
+.task-dialog form .btn {
+    width: max-content;
+}
+/* End Task Dialog */
+/* Start Header */
+header {
+    background-color: var(--secondary-color);
+    padding: 10px 20px;
+    position: relative;
+}
+
+header span {
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    transition: var(--main-duration);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header span:hover {
+    background-color: var(--focus-color);
+}
+
+header span i {
+    font-size: 26px;
+    cursor: pointer;
+}
+
+header .logo {
+    font-family: 'Roboto Slab', sans-serif;
+    color: white;
+    font-size: 50px;
+    margin: 0 0 0 50px;
+    width: max-content;
+    height: 100%;
+}
+/* End Header */
+
+main {
+    display: flex;
+}
+
+/* Start Navbar */
+nav {
+    background-color: var(--secondary-color);
+    width: max-content;
+    margin-left: 0;
+    transition: var(--main-duration);
+
+}
+
+nav > ul {
+    margin: 0;
+    color: white;
+    width: 250px;
+    min-height: calc(100vh - 86px);
+}
+
+nav li:not(.projects-list):hover {
+    background-color: var(--focus-color);
+    cursor: pointer;
+}
+
+nav li:not(.projects-list),
+.projects {
+    padding: 20px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    font-size: 20px;
+    transition: var(--main-duration);
+}
+
+nav ul li .projects {
+    font-weight: bold;
+    font-size: 25px;
+    margin-bottom: 5px;
+    height: 100px;
+    align-content: center;
+    position: relative;
+}
+
+nav ul li .projects + ul li {
+    padding-left: 30px;
+    padding-right: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav ul li .projects + ul li i {
+    font-size: 18px;
+    opacity: 0;
+    transition: var(--main-duration);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    align-content: center;
+    text-align: center;
+}
+
+nav ul li .projects + ul li:hover i {
+    opacity: 1;
+}
+
+nav ul li .projects + ul li i:hover {
+    background-color: var(--main-color);
+}
+
+nav  ul li i {
+    margin-right: 5px;
+}
+/* End Navbar */
+/* Start Main Page */
+.my-lists {
+    width: calc(100% - 250px);
+    color: white;
+    padding: 20px;
+    transition: var(--main-duration);
+}
+
+.my-lists .title {
+    font-weight: bold;
+    font-size: 30px;
+    position: relative;
+    margin-top: 10px;
+}
+
+.my-lists .title .add {
+    font-size: 40px;
+    width: 60px;
+    height: 60px;
+}
+
+.my-lists ul {
+    margin: 50px 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.my-lists ul li {
+    background-color: var(--secondary-color);
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 8px;
+    width: 800px;
+    transition: var(--main-duration);
+}
+
+.my-lists ul li > div.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.my-lists ul li:hover {
+    background-color: var(--focus-color);
+}
+
+.my-lists ul li input[type="checkbox"] {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0 5px 0 0;
+    border: 3px solid var(--focus-color);
+    border-radius: 4px;
+    width: 20px;
+    height: 20px;
+    transform: translate(-5px, -2px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.my-lists ul li input[type="checkbox"]::before {
+    content: '\f00c';
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    color: white;
+    transform: scale(0);
+    transform-origin: bottom left;
+    transition: var(--main-duration);
+}
+
+.my-lists ul li input[type="checkbox"]:checked:before {
+    transform: scale(1.5);
+}
+
+.my-lists ul li label {
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+}
+
+.my-lists ul li input[type="checkbox"] + label:before {
+    content: "";
+    background-color: #979797;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    transition: var(--main-duration);
+}
+
+.my-lists ul li input[type="checkbox"]:checked + label:before {
+    width: 100%;
+    height: 4px;
+}
+
+.my-lists ul li input[type="checkbox"]:checked + label {
+    color: #979797;
+}
+
+.my-lists ul li .priority {
+    padding: 4px;
+    margin-right: 10px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 4px;
+    display: inline-block;
+    width: 70px;
+}
+
+.my-lists ul li .priority.high {
+    background-color: var(--high);
+}
+
+.my-lists ul li .priority.medium {
+    background-color: var(--medium);
+}
+
+.my-lists ul li .priority.low {
+    background-color: var(--low);
+}
+
+.my-lists ul li .due-date {
+    display: inline-block;
+    width: 100px;
+    text-align: right;
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.my-lists ul li i {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .1s;
+}
+
+.my-lists ul li i:hover {
+    background-color: var(--focus-color);
+}
+
+.expand {
+    margin-top: 50px;
+}
+
+.expand .box {
+    background-color: var(--focus-color);
+    margin-top: 40px;
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.expand .box h4 {
+    margin: 10px 0px;
+    font-size: 18px;
+}
+
+.expand .box p {
+    margin: 10px 0px;
+    line-height: 1.8;
+}
+
+.hide-nav {
+    opacity: 0;
+    margin-left: -250px;
+}
+
+.hide-nav + .my-lists {
+    width: 100%;
+}
+/* End Main Page */
